@@ -19,6 +19,13 @@ src/generado/*
 !src/generado/ReduccionFrecuencia.java
 !src/generado/ExpansionBucles.java
 !src/generado/ReduccionFuerza.java
+!src/generado/GeneradorCodigoObjeto.java
+!src/generado/CompiladorMinGW.java
+!src/generado/leaf_runtime.c
+
+# Salida de --objeto / --ejecutar del compilador
+*.s
+*.exe
 
 # Claude Code (local)
 CLAUDE.md

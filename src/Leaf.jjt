@@ -30,15 +30,21 @@ public class Leaf {
 
     public static void main(String[] args) {
             File archivo = null;
-            // Opciones (en cualquier orden): java generado.Leaf <archivo> [--guardar] [--tres-dir]
+            // Opciones (en cualquier orden): java generado.Leaf <archivo> [--guardar] [--tres-dir] [--objeto] [--ejecutar]
             //   --guardar  -> escribe <archivo>.cuad junto al fuente
             //   --tres-dir -> agrega la forma de tres direcciones (depuración) a la salida y al .cuad
+            //   --objeto   -> genera el código objeto: <archivo>.s (ensamblador) y <archivo>.exe (con MinGW)
+            //   --ejecutar -> igual que --objeto y además ejecuta el .exe
             boolean guardarCuadruplos = false;
             boolean tresDirecciones = false;
+            boolean codigoObjeto = false;
+            boolean ejecutar = false;
             for (int i = 1; i < args.length; i++) {
                 String opcion = args[i].trim();
                 if ("--guardar".equals(opcion)) guardarCuadruplos = true;
                 else if ("--tres-dir".equals(opcion)) tresDirecciones = true;
+                else if ("--objeto".equals(opcion)) codigoObjeto = true;
+                else if ("--ejecutar".equals(opcion)) { codigoObjeto = true; ejecutar = true; }
             }
 
             if (args.length > 0) {
@@ -119,7 +125,8 @@ public class Leaf {
 
                         // La original solo se muestra; la optimizada es la definitiva (la usará el código objeto)
                         java.util.List<Cuadrupla> original = generador.getCuadruplas();
-                        java.util.List<Cuadrupla> optimizada = new Optimizador(generador).optimizar(original);
+                        Optimizador optimizador = new Optimizador(generador);
+                        java.util.List<Cuadrupla> optimizada = optimizador.optimizar(original);
 
                         java.util.List<String> lineas = FormatoCuadruplas.salida(original, optimizada, tresDirecciones);
                         System.out.println();
@@ -133,6 +140,11 @@ public class Leaf {
                                 System.out.println("\nNo se pudo guardar el archivo de cuádruplos: " + ex.getMessage());
                             }
                         }
+
+                        // ---- Código objeto: ensamblador x86 a partir de la lista optimizada, y .exe con MinGW ----
+                        if (codigoObjeto) {
+                            generarCodigoObjeto(archivo, optimizada, optimizador, generador, ejecutar);
+                        }
                     } catch (RuntimeException ex) {
                         System.out.println("\nNo se pudo generar el código intermedio: " + ex.getMessage());
                     }
@@ -140,6 +152,36 @@ public class Leaf {
             }
 
             System.out.println("============================================");
+    }
+
+    static void generarCodigoObjeto(File archivo, java.util.List<Cuadrupla> optimizada, Optimizador optimizador,
+                                    GeneradorCodigoIntermedio generador, boolean ejecutar) {
+        System.out.println("\n--- CÓDIGO OBJETO ---");
+        String ensamblador;
+        try {
+            ensamblador = new GeneradorCodigoObjeto(optimizada, optimizador.getTiposTemporales(),
+                    generador.getSimbolosIR()).generar();
+        } catch (RuntimeException ex) {
+            System.out.println("No se pudo generar el código objeto: " + ex.getMessage());
+            return;
+        }
+        CompiladorMinGW.Resultado r = CompiladorMinGW.construir(archivo, ensamblador);
+        System.out.println("Ensamblador: " + r.ensamblador.getPath());
+        if (!r.exito) {
+            System.out.println(r.mensaje);
+            return;
+        }
+        System.out.println("Ejecutable:  " + r.ejecutable.getPath());
+        if (ejecutar) {
+            System.out.println("\n--- EJECUCIÓN ---");
+            System.out.flush();
+            try {
+                int codigo = CompiladorMinGW.ejecutar(r.ejecutable);
+                System.out.println("--- Fin de la ejecución (código de salida " + codigo + ") ---");
+            } catch (Exception ex) {
+                System.out.println("No se pudo ejecutar el programa: " + ex.getMessage());
+            }
+        }
     }
 
     static int extraerLinea(String error) {
