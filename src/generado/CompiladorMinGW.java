@@ -101,8 +101,14 @@ final class CompiladorMinGW {
     private static String rutaGcc() {
         String r = System.getProperty("leaf.gcc");
         if (r == null || r.isEmpty()) r = System.getenv("LEAF_GCC");
-        if (r == null || r.isEmpty()) r = "gcc";
-        return r;
+        if (r != null && !r.isEmpty()) return r;
+        // Preferir un MinGW de 32 bits (i686): el gcc de 64 bits de MSYS2 (ucrt64/mingw64) no trae
+        // las bibliotecas de 32 bits y el enlazado con -m32 falla.
+        String[] candidatos = {"C:\\msys64\\mingw32\\bin\\gcc.exe", "C:\\MinGW\\bin\\gcc.exe", "C:\\mingw32\\bin\\gcc.exe"};
+        for (String c : candidatos) {
+            if (new File(c).isFile()) return c;
+        }
+        return "gcc";
     }
 
     /**
@@ -159,6 +165,15 @@ final class CompiladorMinGW {
         try {
             ProcessBuilder pb = new ProcessBuilder(comando);
             if (carpeta != null) pb.directory(carpeta);
+            // gcc necesita su propia carpeta bin en el PATH para encontrar sus DLL (cc1, as, ld)
+            File bin = new File(comando.get(0)).getParentFile();
+            if (bin != null && bin.isDirectory()) {
+                java.util.Map<String, String> env = pb.environment();
+                String clave = "PATH";
+                for (String k : env.keySet()) if (k.equalsIgnoreCase("PATH")) clave = k;
+                String actual = env.get(clave);
+                env.put(clave, bin.getAbsolutePath() + File.pathSeparator + (actual == null ? "" : actual));
+            }
             pb.redirectErrorStream(true);
             Process p = pb.start();
             byte[] salida = leerTodo(p.getInputStream());
