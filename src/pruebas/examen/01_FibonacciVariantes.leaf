@@ -1,0 +1,267 @@
+/* =====================================================================
+ *  FIBONACCI: VARIANTES MÁS COMUNES
+ *  Serie: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, ...
+ *  Cada término es la suma de los dos anteriores.
+ *  Convención usada: F(0) = 0, F(1) = 1, F(2) = 1, F(3) = 2 ...
+ * ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+ * VARIANTE 1: N-ésimo término de forma ITERATIVA (con "para")
+ * La más eficiente y la más pedida. Se guardan solo los dos anteriores.
+ * --------------------------------------------------------------------- */
+funcion fibIterativo($n como entero) entrega entero >
+    si ($n menor que 2) >
+        retornar $n.
+    <
+    definir $a como entero con valor de 0.
+    definir $b como entero con valor de 1.
+    definir $c como entero con valor de 0.
+    para $i de 2 hasta $n >
+        $c con valor de $a + $b.
+        $a con valor de $b.
+        $b con valor de $c.
+    <
+    retornar $b.
+<
+
+
+/* ---------------------------------------------------------------------
+ * VARIANTE 2: N-ésimo término de forma RECURSIVA
+ * F(n) = F(n-1) + F(n-2), casos base F(0)=0 y F(1)=1.
+ * Muy clara pero lenta para n grandes (recalcula mucho).
+ * --------------------------------------------------------------------- */
+funcion fibRecursivo($n como entero) entrega entero >
+    si ($n menor o igual que 1) >
+        retornar $n.
+    <
+    retornar fibRecursivo($n - 1) + fibRecursivo($n - 2).
+<
+
+
+/* ---------------------------------------------------------------------
+ * VARIANTE 3: N-ésimo término con ciclo "mientras"
+ * --------------------------------------------------------------------- */
+funcion fibMientras($n como entero) entrega entero >
+    definir $a como entero con valor de 0.
+    definir $b como entero con valor de 1.
+    definir $temp como entero con valor de 0.
+    definir $i como entero con valor de 0.
+    mientras ($i menor que $n) >
+        $temp con valor de $a + $b.
+        $a con valor de $b.
+        $b con valor de $temp.
+        $i con valor de $i + 1.
+    <
+    retornar $a.
+<
+
+
+/* ---------------------------------------------------------------------
+ * VARIANTE 4: Mostrar los primeros N términos de la serie
+ * --------------------------------------------------------------------- */
+funcion mostrarSerie($n como entero) entrega vacio >
+    definir $a como entero con valor de 0.
+    definir $b como entero con valor de 1.
+    definir $c como entero con valor de 0.
+    repetir $n veces >
+        mostrar($a).
+        $c con valor de $a + $b.
+        $a con valor de $b.
+        $b con valor de $c.
+    <
+<
+
+
+/* ---------------------------------------------------------------------
+ * VARIANTE 5: Guardar los primeros N términos en un ARREGLO
+ * --------------------------------------------------------------------- */
+funcion serieEnArreglo($n como entero) entrega arreglo[entero] >
+    definir $serie como arreglo[entero] con valor de [].
+    para $i de 0 hasta $n - 1 >
+        si ($i menor que 2) >
+            agregar $i en $serie.
+        < sino >
+            agregar $serie[$i - 1] + $serie[$i - 2] en $serie.
+        <
+    <
+    retornar $serie.
+<
+
+
+/* ---------------------------------------------------------------------
+ * VARIANTE 6: Mostrar la serie MIENTRAS no pase de un valor límite
+ * (ej. todos los Fibonacci menores o iguales a 100)
+ * --------------------------------------------------------------------- */
+funcion serieHastaLimite($limite como entero) entrega vacio >
+    definir $a como entero con valor de 0.
+    definir $b como entero con valor de 1.
+    definir $c como entero con valor de 0.
+    mientras ($a menor o igual que $limite) >
+        mostrar($a).
+        $c con valor de $a + $b.
+        $a con valor de $b.
+        $b con valor de $c.
+    <
+<
+
+
+/* ---------------------------------------------------------------------
+ * VARIANTE 7: SUMA de los primeros N términos
+ * --------------------------------------------------------------------- */
+funcion sumaFibonacci($n como entero) entrega entero >
+    definir $a como entero con valor de 0.
+    definir $b como entero con valor de 1.
+    definir $c como entero con valor de 0.
+    definir $suma como entero con valor de 0.
+    repetir $n veces >
+        $suma con valor de $suma + $a.
+        $c con valor de $a + $b.
+        $a con valor de $b.
+        $b con valor de $c.
+    <
+    retornar $suma.
+<
+
+
+/* ---------------------------------------------------------------------
+ * VARIANTE 8: Solo los términos PARES de la serie hasta un límite
+ * --------------------------------------------------------------------- */
+funcion paresFibonacci($limite como entero) entrega vacio >
+    definir $a como entero con valor de 0.
+    definir $b como entero con valor de 1.
+    definir $c como entero con valor de 0.
+    mientras ($a menor o igual que $limite) >
+        si ($a % 2 igual que 0) >
+            mostrar($a).
+        <
+        $c con valor de $a + $b.
+        $a con valor de $b.
+        $b con valor de $c.
+    <
+<
+
+
+/* ---------------------------------------------------------------------
+ * VARIANTE 9: ¿El número X pertenece a la serie de Fibonacci?
+ * Se generan términos hasta alcanzar o pasar a X.
+ * --------------------------------------------------------------------- */
+funcion esFibonacci($x como entero) entrega logico >
+    definir $a como entero con valor de 0.
+    definir $b como entero con valor de 1.
+    definir $c como entero con valor de 0.
+    mientras ($a menor que $x) >
+        $c con valor de $a + $b.
+        $a con valor de $b.
+        $b con valor de $c.
+    <
+    retornar $a igual que $x.
+<
+
+
+/* ---------------------------------------------------------------------
+ * VARIANTE 10: Posición (índice) de un número en la serie, -1 si no está
+ * --------------------------------------------------------------------- */
+funcion posicionFibonacci($x como entero) entrega entero >
+    definir $a como entero con valor de 0.
+    definir $b como entero con valor de 1.
+    definir $c como entero con valor de 0.
+    definir $pos como entero con valor de 0.
+    mientras ($a menor que $x) >
+        $c con valor de $a + $b.
+        $a con valor de $b.
+        $b con valor de $c.
+        $pos con valor de $pos + 1.
+    <
+    si ($a igual que $x) >
+        retornar $pos.
+    <
+    retornar -1.
+<
+
+
+/* ---------------------------------------------------------------------
+ * VARIANTE 11: Serie con "hacer-mientras" (se ejecuta al menos una vez)
+ * --------------------------------------------------------------------- */
+funcion serieHacerMientras($n como entero) entrega vacio >
+    definir $a como entero con valor de 0.
+    definir $b como entero con valor de 1.
+    definir $c como entero con valor de 0.
+    definir $cuenta como entero con valor de 0.
+    hacer >
+        mostrar("F(", $cuenta, ") = ", $a).
+        $c con valor de $a + $b.
+        $a con valor de $b.
+        $b con valor de $c.
+        $cuenta con valor de $cuenta + 1.
+    < mientras ($cuenta menor que $n).
+<
+
+
+/* ---------------------------------------------------------------------
+ * VARIANTE 12: Serie en orden INVERSO (se guarda y se recorre al revés)
+ * --------------------------------------------------------------------- */
+funcion serieInversa($n como entero) entrega vacio >
+    definir $serie como arreglo[entero] con valor de serieEnArreglo($n).
+    para $i de $n - 1 hasta 0 paso -1 >
+        mostrar($serie[$i]).
+    <
+<
+
+
+/* ---------------------------------------------------------------------
+ * VARIANTE 13: Fibonacci "generalizado": empieza con dos valores dados
+ * (ej. serie de Lucas: 2, 1, 3, 4, 7, 11, ...)
+ * --------------------------------------------------------------------- */
+funcion serieGeneral($primero como entero, $segundo como entero, $n como entero) entrega arreglo[entero] >
+    definir $serie como arreglo[entero] con valor de [$primero, $segundo].
+    para $i de 2 hasta $n - 1 >
+        agregar $serie[$i - 1] + $serie[$i - 2] en $serie.
+    <
+    retornar $serie.
+<
+
+
+/* ---------------------------------------------------------------------
+ * VARIANTE 14: Razón entre términos consecutivos (se acerca a 1.618,
+ * la razón áurea). Muestra uso de decimales.
+ * --------------------------------------------------------------------- */
+funcion razonAurea($n como entero) entrega decimal >
+    retornar fibIterativo($n + 1) / fibIterativo($n).
+<
+
+
+/* =====================================================================
+ *  PROGRAMA PRINCIPAL: prueba de cada variante
+ * ===================================================================== */
+mostrar("1) F(10) iterativo        = ", fibIterativo(10)).
+mostrar("2) F(10) recursivo        = ", fibRecursivo(10)).
+mostrar("3) F(10) con mientras     = ", fibMientras(10)).
+
+mostrar("4) Primeros 10 terminos:").
+mostrarSerie(10).
+
+mostrar("5) Primeros 12 en arreglo = ", serieEnArreglo(12)).
+
+mostrar("6) Fibonacci menores o iguales a 100:").
+serieHastaLimite(100).
+
+mostrar("7) Suma de los primeros 10 = ", sumaFibonacci(10)).
+
+mostrar("8) Fibonacci pares hasta 1000:").
+paresFibonacci(1000).
+
+mostrar("9) 21 es Fibonacci?  ", esFibonacci(21)).
+mostrar("   22 es Fibonacci?  ", esFibonacci(22)).
+
+mostrar("10) Posicion de 55 = ", posicionFibonacci(55), "   posicion de 50 = ", posicionFibonacci(50)).
+
+mostrar("11) Con hacer-mientras (5 terminos):").
+serieHacerMientras(5).
+
+mostrar("12) Primeros 8 al reves:").
+serieInversa(8).
+
+mostrar("13) Serie de Lucas (10)   = ", serieGeneral(2, 1, 10)).
+
+mostrar("14) F(21)/F(20)           = ", razonAurea(20)).

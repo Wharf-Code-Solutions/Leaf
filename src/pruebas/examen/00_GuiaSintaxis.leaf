@@ -1,0 +1,240 @@
+/* =====================================================================
+ *  GUÍA COMPLETA DE SINTAXIS DE LEAF
+ *  Cada sección muestra una parte del lenguaje con comentarios.
+ *  Reglas generales:
+ *    - Toda instrucción simple termina con punto "."
+ *    - Los bloques se abren con ">" y se cierran con "<"
+ *    - Las variables SIEMPRE empiezan con "$"
+ *    - Las funciones se definen al nivel principal (no dentro de otra
+ *      función, ciclo o condicional) y antes de usarse
+ *    - Comentarios:  "//" para una línea, y "/*" ... "*\/" para varias
+ *      (no se pueden anidar: no pongas un cierre dentro de otro)
+ * ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+ * 1. FUNCIONES
+ *    funcion nombre($param como tipo, ...) entrega tipo > ... <
+ *    "entrega vacio" = no regresa nada (procedimiento)
+ * --------------------------------------------------------------------- */
+funcion sumar($x como entero, $y como entero) entrega entero >
+    retornar $x + $y.
+<
+
+funcion saludar($nombre como texto) entrega vacio >
+    mostrar("Hola, ", $nombre, "!").
+    retornar.                         // retornar sin valor (opcional en vacio)
+<
+
+funcion esPar($n como entero) entrega logico >
+    retornar $n % 2 igual que 0.
+<
+
+funcion promedio($a como decimal, $b como decimal) entrega decimal >
+    retornar ($a + $b) / 2.
+<
+
+// Recursión: una función que se llama a sí misma
+funcion potenciaRec($base como entero, $exp como entero) entrega entero >
+    si ($exp igual que 0) >
+        retornar 1.
+    <
+    retornar $base * potenciaRec($base, $exp - 1).
+<
+
+// Arreglos como parámetro y como valor de retorno
+funcion duplicar($arr como arreglo[entero]) entrega arreglo[entero] >
+    para $i de 0 hasta longitud($arr) - 1 >
+        $arr[$i] con valor de $arr[$i] * 2.
+    <
+    retornar $arr.
+<
+
+
+mostrar("===== 2. TIPOS DE DATOS Y DECLARACIONES =====").
+// definir $variable como tipo con valor de expresion.
+definir $entero  como entero  con valor de 10.
+definir $real    como decimal con valor de 3.5.
+definir $nombre  como texto   con valor de "Leaf".
+definir $bandera como logico  con valor de verdadero.      // verdadero / falso
+mostrar("entero: ", $entero, "  decimal: ", $real, "  texto: ", $nombre, "  logico: ", $bandera).
+
+// Constantes: no se pueden reasignar; su valor debe ser un literal
+constante $PI  como decimal con valor de 3.1416.
+constante $MAX como entero  con valor de 5.
+mostrar("PI = ", $PI, "   MAX = ", $MAX).
+
+// Asignación (cambiar el valor de una variable ya declarada)
+$entero con valor de $entero + 5.
+mostrar("entero despues de sumarle 5: ", $entero).
+
+
+mostrar("===== 3. OPERADORES ARITMETICOS =====").
+definir $a como entero con valor de 17.
+definir $b como entero con valor de 5.
+mostrar("17 + 5 = ", $a + $b).
+mostrar("17 - 5 = ", $a - $b).
+mostrar("17 * 5 = ", $a * $b).
+mostrar("17 / 5 = ", $a / $b, "   (la division siempre da decimal)").
+mostrar("17 % 5 = ", $a % $b, "   (modulo = residuo)").
+mostrar("2 ^ 10 = ", 2 ^ 10, "   (potencia)").
+mostrar("-/ 81 = ", -/ 81, "   (raiz cuadrada)").
+mostrar("3 -/ 27 = ", 3 -/ 27, "   (raiz enesima: raiz cubica de 27)").
+mostrar("-$b = ", -$b, "   (negativo)").
+mostrar("(2 + 3) * 4 = ", (2 + 3) * 4, "   (parentesis)").
+// Guardar una division en un entero la trunca (division entera)
+definir $cociente como entero con valor de $a / $b.
+mostrar("cociente entero de 17 / 5 = ", $cociente).
+
+
+mostrar("===== 4. COMPARACIONES Y OPERADORES LOGICOS =====").
+mostrar("17 igual que 5          -> ", $a igual que $b).
+mostrar("17 diferente que 5      -> ", $a diferente que $b).
+mostrar("17 mayor que 5          -> ", $a mayor que $b).
+mostrar("17 menor que 5          -> ", $a menor que $b).
+mostrar("17 mayor o igual que 17 -> ", $a mayor o igual que 17).
+mostrar("5 menor o igual que 4   -> ", $b menor o igual que 4).
+mostrar("Y  (ambas verdaderas)   -> ", $a mayor que 10 Y $b mayor que 10).
+mostrar("O  (al menos una)       -> ", $a mayor que 10 O $b mayor que 10).
+mostrar("NO (niega)              -> ", NO $bandera).
+
+
+mostrar("===== 5. ENTRADA Y SALIDA =====").
+// mostrar acepta varios valores separados por coma (no se usa + con texto)
+mostrar("Texto, ", 1, " numero, ", 2.5, " decimal y ", falso, " logico").
+// ingresar("mensaje") lee un valor del teclado:
+//     definir $edad como entero con valor de ingresar("Tu edad: ").
+// (Comentado para que esta guía corra sin pedir datos.)
+// Escapes en textos: \n salto de línea, \t tabulador, \" comillas
+mostrar("Linea 1\n\tLinea 2 con tabulador y \"comillas\"").
+
+
+mostrar("===== 6. CONDICIONALES: si / sino si / sino =====").
+definir $calificacion como entero con valor de 85.
+si ($calificacion mayor o igual que 90) >
+    mostrar("Excelente").
+< sino si ($calificacion mayor o igual que 70) >
+    mostrar("Aprobado").
+< sino >
+    mostrar("Reprobado").
+<
+
+// si sin sino
+si (esPar(8)) >
+    mostrar("8 es par").
+<
+
+
+mostrar("===== 7. segun (switch) =====").
+definir $opcion como entero con valor de 2.
+segun ($opcion) >
+    caso 1 ->
+        mostrar("Elegiste uno").
+    caso 2 ->
+        mostrar("Elegiste dos").
+    caso 3 ->
+        mostrar("Elegiste tres").
+    defecto ->
+        mostrar("Opcion no valida").
+<
+
+// segun tambien funciona con texto
+definir $dia como texto con valor de "sab".
+segun ($dia) >
+    caso "sab" ->
+        mostrar("Fin de semana").
+    caso "dom" ->
+        mostrar("Fin de semana").
+    defecto ->
+        mostrar("Entre semana").
+<
+
+
+mostrar("===== 8. CICLOS =====").
+// para $i de inicio hasta fin (incluye el fin)
+mostrar("para 1..5:").
+para $i de 1 hasta 5 >
+    mostrar($i).
+<
+
+// para con paso (incremento personalizado; negativo para contar hacia atras)
+mostrar("para de 10 hasta 0 paso -2:").
+para $i de 10 hasta 0 paso -2 >
+    mostrar($i).
+<
+
+// mientras (condicion) > ... <   -> evalua ANTES de cada vuelta
+mostrar("mientras:").
+definir $contador como entero con valor de 3.
+mientras ($contador mayor que 0) >
+    mostrar("faltan ", $contador).
+    $contador con valor de $contador - 1.
+<
+
+// hacer > ... < mientras (condicion).   -> se ejecuta AL MENOS una vez
+mostrar("hacer-mientras:").
+definir $k como entero con valor de 0.
+hacer >
+    mostrar("k = ", $k).
+    $k con valor de $k + 1.
+< mientras ($k menor que 3).
+
+// repetir N veces > ... <
+mostrar("repetir:").
+repetir 3 veces >
+    mostrar("Leaf!").
+<
+
+// romper: sale del ciclo   /   continuar: salta a la siguiente vuelta
+mostrar("romper y continuar (salta pares, se detiene despues del 7):").
+para $i de 1 hasta 20 >
+    si ($i % 2 igual que 0) >
+        continuar.
+    <
+    si ($i mayor que 7) >
+        romper.
+    <
+    mostrar($i).
+<
+
+
+mostrar("===== 9. ARREGLOS =====").
+definir $numeros como arreglo[entero] con valor de [4, 8, 15, 16, 23].
+mostrar("arreglo: ", $numeros).
+mostrar("primer elemento: ", $numeros[0]).
+mostrar("longitud: ", longitud($numeros)).
+$numeros[0] con valor de 100.                  // modificar un elemento
+agregar 42 en $numeros.                         // agregar al final
+quitar indice [1] de $numeros.                  // eliminar por posicion
+mostrar("despues de modificar, agregar y quitar: ", $numeros).
+
+// Arreglo vacio que se llena con agregar
+definir $vacio como arreglo[texto] con valor de [].
+agregar "hola" en $vacio.
+agregar "mundo" en $vacio.
+mostrar("arreglo de texto: ", $vacio).
+
+// Recorrer un arreglo
+definir $suma como entero con valor de 0.
+para $i de 0 hasta longitud($numeros) - 1 >
+    $suma con valor de $suma + $numeros[$i].
+<
+mostrar("suma de elementos: ", $suma).
+
+// Matrices (arreglos de arreglos)
+definir $matriz como arreglo[arreglo[entero]] con valor de [[1, 2, 3], [4, 5, 6]].
+$matriz[1][2] con valor de 60.
+agregar 7 en $matriz[0].                         // agregar a una fila
+mostrar("matriz: ", $matriz, "   elemento [1][2] = ", $matriz[1][2]).
+
+
+mostrar("===== 10. LLAMADAS A FUNCIONES =====").
+mostrar("sumar(3, 4) = ", sumar(3, 4)).
+saludar("estudiante").
+mostrar("promedio(7.5, 9.0) = ", promedio(7.5, 9.0)).
+mostrar("potenciaRec(2, 8) = ", potenciaRec(2, 8)).
+mostrar("esPar(7) = ", esPar(7)).
+definir $dobles como arreglo[entero] con valor de duplicar([1, 2, 3]).
+mostrar("duplicar([1, 2, 3]) = ", $dobles).
+
+mostrar("===== FIN DE LA GUIA =====").

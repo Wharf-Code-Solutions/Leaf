@@ -1,0 +1,69 @@
+/* =====================================================================
+ *  FIBONACCI INTERACTIVO (versión típica de examen)
+ *  Pide N al usuario, valida la entrada y muestra:
+ *    - la serie de N términos
+ *    - el término N
+ *    - la suma de la serie
+ *  Con un menú para elegir qué hacer, y repetir hasta salir.
+ * ===================================================================== */
+
+funcion fibonacci($n como entero) entrega entero >
+    si ($n menor que 2) >
+        retornar $n.
+    <
+    definir $a como entero con valor de 0.
+    definir $b como entero con valor de 1.
+    definir $c como entero con valor de 0.
+    para $i de 2 hasta $n >
+        $c con valor de $a + $b.
+        $a con valor de $b.
+        $b con valor de $c.
+    <
+    retornar $b.
+<
+
+funcion mostrarSerie($n como entero) entrega vacio >
+    para $i de 0 hasta $n - 1 >
+        mostrar("F(", $i, ") = ", fibonacci($i)).
+    <
+<
+
+funcion pedirPositivo() entrega entero >
+    definir $n como entero con valor de ingresar("Cuantos terminos (1 a 40)? ").
+    // Validación: se repite mientras el dato no sea válido
+    mientras ($n menor que 1 O $n mayor que 40) >
+        mostrar("Valor no valido, intenta de nuevo.").
+        $n con valor de ingresar("Cuantos terminos (1 a 40)? ").
+    <
+    retornar $n.
+<
+
+definir $opcion como entero con valor de 0.
+hacer >
+    mostrar("").
+    mostrar("===== MENU FIBONACCI =====").
+    mostrar("1) Mostrar la serie de N terminos").
+    mostrar("2) Calcular el termino N").
+    mostrar("3) Suma de los primeros N terminos").
+    mostrar("4) Salir").
+    $opcion con valor de ingresar("Opcion: ").
+
+    segun ($opcion) >
+        caso 1 ->
+            mostrarSerie(pedirPositivo()).
+        caso 2 ->
+            definir $n como entero con valor de pedirPositivo().
+            mostrar("El termino ", $n, " es ", fibonacci($n)).
+        caso 3 ->
+            definir $total como entero con valor de pedirPositivo().
+            definir $suma como entero con valor de 0.
+            para $i de 0 hasta $total - 1 >
+                $suma con valor de $suma + fibonacci($i).
+            <
+            mostrar("La suma es ", $suma).
+        caso 4 ->
+            mostrar("Adios!").
+        defecto ->
+            mostrar("Opcion no valida").
+    <
+< mientras ($opcion diferente que 4).

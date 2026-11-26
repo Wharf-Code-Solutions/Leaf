@@ -1,0 +1,404 @@
+/* =====================================================================
+ *  EJERCICIOS COMUNES DE EXAMEN (mismo nivel que Fibonacci)
+ *  Cada uno es una función independiente; abajo se prueban todos.
+ *  Para el examen: copia la función que necesites y cambia los valores
+ *  fijos por ingresar("...") si te piden leer datos del usuario.
+ * ===================================================================== */
+
+
+/* ======================= NÚMEROS ======================= */
+
+// 1. Factorial iterativo:  5! = 1*2*3*4*5 = 120
+funcion factorial($n como entero) entrega entero >
+    definir $resultado como entero con valor de 1.
+    para $i de 2 hasta $n >
+        $resultado con valor de $resultado * $i.
+    <
+    retornar $resultado.
+<
+
+// 2. Factorial recursivo
+funcion factorialRec($n como entero) entrega entero >
+    si ($n menor o igual que 1) >
+        retornar 1.
+    <
+    retornar $n * factorialRec($n - 1).
+<
+
+// 3. ¿Es primo? (solo divisible entre 1 y sí mismo)
+funcion esPrimo($n como entero) entrega logico >
+    si ($n menor que 2) >
+        retornar falso.
+    <
+    definir $d como entero con valor de 2.
+    mientras ($d * $d menor o igual que $n) >
+        si ($n % $d igual que 0) >
+            retornar falso.
+        <
+        $d con valor de $d + 1.
+    <
+    retornar verdadero.
+<
+
+// 4. Primos hasta N
+funcion primosHasta($n como entero) entrega arreglo[entero] >
+    definir $primos como arreglo[entero] con valor de [].
+    para $i de 2 hasta $n >
+        si (esPrimo($i)) >
+            agregar $i en $primos.
+        <
+    <
+    retornar $primos.
+<
+
+// 5. Máximo común divisor (algoritmo de Euclides)
+funcion mcd($a como entero, $b como entero) entrega entero >
+    definir $temp como entero con valor de 0.
+    mientras ($b diferente que 0) >
+        $temp con valor de $b.
+        $b con valor de $a % $b.
+        $a con valor de $temp.
+    <
+    retornar $a.
+<
+
+// 6. Mínimo común múltiplo:  a * b / mcd(a, b)
+funcion mcm($a como entero, $b como entero) entrega entero >
+    definir $r como entero con valor de $a * $b / mcd($a, $b).
+    retornar $r.
+<
+
+// 7. Potencia con ciclo (sin usar ^)
+funcion potencia($base como entero, $exp como entero) entrega entero >
+    definir $r como entero con valor de 1.
+    repetir $exp veces >
+        $r con valor de $r * $base.
+    <
+    retornar $r.
+<
+
+// 8. Suma de los dígitos:  4821 -> 4+8+2+1 = 15
+funcion sumaDigitos($n como entero) entrega entero >
+    definir $suma como entero con valor de 0.
+    mientras ($n mayor que 0) >
+        $suma con valor de $suma + $n % 10.
+        $n con valor de $n / 10.          // división entera al guardar en entero
+    <
+    retornar $suma.
+<
+
+// 9. Contar dígitos:  4821 -> 4
+funcion contarDigitos($n como entero) entrega entero >
+    definir $cuenta como entero con valor de 0.
+    hacer >
+        $cuenta con valor de $cuenta + 1.
+        $n con valor de $n / 10.
+    < mientras ($n mayor que 0).
+    retornar $cuenta.
+<
+
+// 10. Invertir un número:  1234 -> 4321
+funcion invertir($n como entero) entrega entero >
+    definir $inv como entero con valor de 0.
+    mientras ($n mayor que 0) >
+        $inv con valor de $inv * 10 + $n % 10.
+        $n con valor de $n / 10.
+    <
+    retornar $inv.
+<
+
+// 11. ¿Es palíndromo? (se lee igual al revés): 12321
+funcion esPalindromo($n como entero) entrega logico >
+    retornar invertir($n) igual que $n.
+<
+
+// 12. ¿Número perfecto? (suma de sus divisores propios = él mismo): 6 = 1+2+3
+funcion esPerfecto($n como entero) entrega logico >
+    definir $suma como entero con valor de 0.
+    para $d de 1 hasta $n - 1 >
+        si ($n % $d igual que 0) >
+            $suma con valor de $suma + $d.
+        <
+    <
+    retornar $suma igual que $n Y $n mayor que 0.
+<
+
+// 13. ¿Número Armstrong? (suma de cada dígito elevado al número de dígitos): 153 = 1³+5³+3³
+funcion esArmstrong($n como entero) entrega logico >
+    definir $digitos como entero con valor de contarDigitos($n).
+    definir $suma como entero con valor de 0.
+    definir $temp como entero con valor de $n.
+    mientras ($temp mayor que 0) >
+        $suma con valor de $suma + potencia($temp % 10, $digitos).
+        $temp con valor de $temp / 10.
+    <
+    retornar $suma igual que $n.
+<
+
+// 14. Convertir decimal a binario (se devuelve como número): 13 -> 1101
+funcion aBinario($n como entero) entrega entero >
+    definir $binario como entero con valor de 0.
+    definir $posicion como entero con valor de 1.
+    mientras ($n mayor que 0) >
+        $binario con valor de $binario + ($n % 2) * $posicion.
+        $posicion con valor de $posicion * 10.
+        $n con valor de $n / 2.
+    <
+    retornar $binario.
+<
+
+// 15. Secuencia de Collatz: si es par /2, si es impar *3+1, hasta llegar a 1
+funcion collatz($n como entero) entrega arreglo[entero] >
+    definir $pasos como arreglo[entero] con valor de [$n].
+    mientras ($n diferente que 1) >
+        si ($n % 2 igual que 0) >
+            $n con valor de $n / 2.
+        < sino >
+            $n con valor de $n * 3 + 1.
+        <
+        agregar $n en $pasos.
+    <
+    retornar $pasos.
+<
+
+// 16. Tabla de multiplicar
+funcion tablaMultiplicar($n como entero) entrega vacio >
+    para $i de 1 hasta 10 >
+        mostrar($n, " x ", $i, " = ", $n * $i).
+    <
+<
+
+// 17. Sumatoria de 1 a N (con ciclo) — y comprobación con la fórmula n(n+1)/2
+funcion sumatoria($n como entero) entrega entero >
+    definir $suma como entero con valor de 0.
+    para $i de 1 hasta $n >
+        $suma con valor de $suma + $i.
+    <
+    retornar $suma.
+<
+
+
+/* ======================= DECIMALES / FÓRMULAS ======================= */
+
+// 18. Celsius a Fahrenheit
+funcion celsiusAFahrenheit($c como decimal) entrega decimal >
+    retornar $c * 9 / 5 + 32.
+<
+
+// 19. Área y perímetro de un círculo
+funcion areaCirculo($r como decimal) entrega decimal >
+    constante $PI como decimal con valor de 3.1416.
+    retornar $PI * $r ^ 2.
+<
+
+// 20. Hipotenusa (Pitágoras):  -/ (a² + b²)
+funcion hipotenusa($a como decimal, $b como decimal) entrega decimal >
+    retornar -/ ($a ^ 2 + $b ^ 2).
+<
+
+// 21. Calificación con letra (si / sino si)
+funcion letraCalificacion($cal como entero) entrega texto >
+    si ($cal mayor o igual que 90) >
+        retornar "A".
+    < sino si ($cal mayor o igual que 80) >
+        retornar "B".
+    < sino si ($cal mayor o igual que 70) >
+        retornar "C".
+    < sino >
+        retornar "Reprobado".
+    <
+<
+
+// 22. Año bisiesto
+funcion esBisiesto($anio como entero) entrega logico >
+    retornar ($anio % 4 igual que 0 Y $anio % 100 diferente que 0) O $anio % 400 igual que 0.
+<
+
+// 23. Nombre del día con segun
+funcion nombreDia($d como entero) entrega texto >
+    definir $nombre como texto con valor de "".
+    segun ($d) >
+        caso 1 -> $nombre con valor de "Lunes".
+        caso 2 -> $nombre con valor de "Martes".
+        caso 3 -> $nombre con valor de "Miercoles".
+        caso 4 -> $nombre con valor de "Jueves".
+        caso 5 -> $nombre con valor de "Viernes".
+        caso 6 -> $nombre con valor de "Sabado".
+        caso 7 -> $nombre con valor de "Domingo".
+        defecto -> $nombre con valor de "Dia invalido".
+    <
+    retornar $nombre.
+<
+
+
+/* ======================= ARREGLOS ======================= */
+
+// 24. Mayor de un arreglo
+funcion mayor($arr como arreglo[entero]) entrega entero >
+    definir $m como entero con valor de $arr[0].
+    para $i de 1 hasta longitud($arr) - 1 >
+        si ($arr[$i] mayor que $m) >
+            $m con valor de $arr[$i].
+        <
+    <
+    retornar $m.
+<
+
+// 25. Menor de un arreglo
+funcion menor($arr como arreglo[entero]) entrega entero >
+    definir $m como entero con valor de $arr[0].
+    para $i de 1 hasta longitud($arr) - 1 >
+        si ($arr[$i] menor que $m) >
+            $m con valor de $arr[$i].
+        <
+    <
+    retornar $m.
+<
+
+// 26. Promedio de un arreglo
+funcion promedio($arr como arreglo[entero]) entrega decimal >
+    definir $suma como entero con valor de 0.
+    para $i de 0 hasta longitud($arr) - 1 >
+        $suma con valor de $suma + $arr[$i].
+    <
+    retornar $suma / longitud($arr).
+<
+
+// 27. Contar pares e impares
+funcion contarPares($arr como arreglo[entero]) entrega entero >
+    definir $c como entero con valor de 0.
+    para $i de 0 hasta longitud($arr) - 1 >
+        si ($arr[$i] % 2 igual que 0) >
+            $c con valor de $c + 1.
+        <
+    <
+    retornar $c.
+<
+
+// 28. Invertir un arreglo (intercambiando extremos)
+funcion invertirArreglo($arr como arreglo[entero]) entrega arreglo[entero] >
+    definir $izq como entero con valor de 0.
+    definir $der como entero con valor de longitud($arr) - 1.
+    definir $temp como entero con valor de 0.
+    mientras ($izq menor que $der) >
+        $temp con valor de $arr[$izq].
+        $arr[$izq] con valor de $arr[$der].
+        $arr[$der] con valor de $temp.
+        $izq con valor de $izq + 1.
+        $der con valor de $der - 1.
+    <
+    retornar $arr.
+<
+
+// 29. Búsqueda lineal: posición del valor o -1
+funcion buscar($arr como arreglo[entero], $valor como entero) entrega entero >
+    para $i de 0 hasta longitud($arr) - 1 >
+        si ($arr[$i] igual que $valor) >
+            retornar $i.
+        <
+    <
+    retornar -1.
+<
+
+// 30. Ordenamiento burbuja (de menor a mayor)
+funcion burbuja($arr como arreglo[entero]) entrega arreglo[entero] >
+    definir $n como entero con valor de longitud($arr).
+    definir $temp como entero con valor de 0.
+    para $i de 0 hasta $n - 2 >
+        para $j de 0 hasta $n - $i - 2 >
+            si ($arr[$j] mayor que $arr[$j + 1]) >
+                $temp con valor de $arr[$j].
+                $arr[$j] con valor de $arr[$j + 1].
+                $arr[$j + 1] con valor de $temp.
+            <
+        <
+    <
+    retornar $arr.
+<
+
+// 31. Búsqueda binaria (el arreglo debe estar ordenado)
+funcion busquedaBinaria($arr como arreglo[entero], $valor como entero) entrega entero >
+    definir $inicio como entero con valor de 0.
+    definir $fin como entero con valor de longitud($arr) - 1.
+    definir $medio como entero con valor de 0.
+    mientras ($inicio menor o igual que $fin) >
+        $medio con valor de ($inicio + $fin) / 2.
+        si ($arr[$medio] igual que $valor) >
+            retornar $medio.
+        < sino si ($arr[$medio] menor que $valor) >
+            $inicio con valor de $medio + 1.
+        < sino >
+            $fin con valor de $medio - 1.
+        <
+    <
+    retornar -1.
+<
+
+// 32. Llenar un arreglo con datos del usuario (patrón con ingresar)
+funcion leerArreglo($n como entero) entrega arreglo[entero] >
+    definir $arr como arreglo[entero] con valor de [].
+    para $i de 1 hasta $n >
+        agregar ingresar("Dato ", $i, ": ") en $arr.
+    <
+    retornar $arr.
+<
+
+// 33. Suma de dos matrices 2x2
+funcion sumaMatrices($a como arreglo[arreglo[entero]], $b como arreglo[arreglo[entero]]) entrega arreglo[arreglo[entero]] >
+    para $i de 0 hasta longitud($a) - 1 >
+        para $j de 0 hasta longitud($b) - 1 >
+            $a[$i][$j] con valor de $a[$i][$j] + $b[$i][$j].
+        <
+    <
+    retornar $a.
+<
+
+
+/* =====================================================================
+ *  PROGRAMA PRINCIPAL: prueba de cada ejercicio
+ * ===================================================================== */
+mostrar("--- NUMEROS ---").
+mostrar("1)  factorial(5)        = ", factorial(5)).
+mostrar("2)  factorialRec(6)     = ", factorialRec(6)).
+mostrar("3)  esPrimo(17)         = ", esPrimo(17), "   esPrimo(18) = ", esPrimo(18)).
+mostrar("4)  primos hasta 30     = ", primosHasta(30)).
+mostrar("5)  mcd(48, 18)         = ", mcd(48, 18)).
+mostrar("6)  mcm(4, 6)           = ", mcm(4, 6)).
+mostrar("7)  potencia(3, 4)      = ", potencia(3, 4)).
+mostrar("8)  sumaDigitos(4821)   = ", sumaDigitos(4821)).
+mostrar("9)  contarDigitos(4821) = ", contarDigitos(4821)).
+mostrar("10) invertir(1234)      = ", invertir(1234)).
+mostrar("11) esPalindromo(12321) = ", esPalindromo(12321), "   esPalindromo(123) = ", esPalindromo(123)).
+mostrar("12) esPerfecto(28)      = ", esPerfecto(28), "   esPerfecto(12) = ", esPerfecto(12)).
+mostrar("13) esArmstrong(153)    = ", esArmstrong(153), "   esArmstrong(154) = ", esArmstrong(154)).
+mostrar("14) aBinario(13)        = ", aBinario(13)).
+mostrar("15) collatz(6)          = ", collatz(6)).
+mostrar("16) tabla del 7:").
+tablaMultiplicar(7).
+mostrar("17) sumatoria(100)      = ", sumatoria(100), "   formula: ", 100 * 101 / 2).
+
+mostrar("--- DECIMALES Y CONDICIONES ---").
+mostrar("18) 36.5 C en F         = ", celsiusAFahrenheit(36.5)).
+mostrar("19) area circulo r=2    = ", areaCirculo(2.0)).
+mostrar("20) hipotenusa(3, 4)    = ", hipotenusa(3.0, 4.0)).
+mostrar("21) letra de 85         = ", letraCalificacion(85)).
+mostrar("22) 2024 bisiesto?      = ", esBisiesto(2024), "   1900? ", esBisiesto(1900), "   2000? ", esBisiesto(2000)).
+mostrar("23) dia 3               = ", nombreDia(3)).
+
+mostrar("--- ARREGLOS ---").
+definir $datos como arreglo[entero] con valor de [34, 7, 23, 32, 5, 62, 14].
+mostrar("datos                   = ", $datos).
+mostrar("24) mayor               = ", mayor($datos)).
+mostrar("25) menor               = ", menor($datos)).
+mostrar("26) promedio            = ", promedio($datos)).
+mostrar("27) pares               = ", contarPares($datos), "   impares = ", longitud($datos) - contarPares($datos)).
+mostrar("29) buscar 32           = ", buscar($datos, 32), "   buscar 99 = ", buscar($datos, 99)).
+definir $ordenado como arreglo[entero] con valor de burbuja($datos).
+mostrar("30) ordenado (burbuja)  = ", $ordenado).
+mostrar("31) binaria de 23       = ", busquedaBinaria($ordenado, 23)).
+mostrar("28) invertido           = ", invertirArreglo([1, 2, 3, 4, 5])).
+mostrar("33) suma de matrices    = ", sumaMatrices([[1, 2], [3, 4]], [[10, 20], [30, 40]])).
+
+mostrar("32) Ahora lee 3 numeros del usuario:").
+definir $leidos como arreglo[entero] con valor de leerArreglo(3).
+mostrar("    leidos = ", $leidos, "   mayor = ", mayor($leidos), "   promedio = ", promedio($leidos)).
