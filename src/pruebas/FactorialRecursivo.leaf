@@ -1,0 +1,10 @@
+//Factorial de un número
+funcion factorialRecursivo($n como entero) entrega entero>
+    si($n igual que 0 O $n igual que 1)>
+        retornar 1.
+    <
+    retornar $n * factorialRecursivo($n - 1).
+<
+
+definir $numero como entero con valor de ingresar("Ingresa un número entero: ").
+mostrar("El factorial de ", $numero, " es: ", factorialRecursivo($numero)).

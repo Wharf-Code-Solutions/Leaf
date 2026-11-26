@@ -15,7 +15,7 @@ funcion ejecutarFizzBuzz($limite como entero) entrega vacio >
     <
 <
 
-definir $n como entero con valor de ingresar("Ingresa un número entero").
+definir $n como entero con valor de ingresar("Ingresa un número entero: ").
 
-ejecutarFizzBuzz($n).
 mostrar("--- Iniciando secuencia FizzBuzz hasta el ", $n, " ---").
+ejecutarFizzBuzz($n).

@@ -1,0 +1,10 @@
+definir $n como entero con valor de ingresar("n: ").
+definir $base como entero con valor de ingresar("base: ").
+definir $i como entero con valor de 0.
+definir $y como entero con valor de 0.
+
+mientras ($i menor que ($n * 5) + 10) >
+    $y con valor de $base * 100.
+    $i con valor de $i + 1.
+<
+mostrar("Vueltas: ", $i, "   y = ", $y).

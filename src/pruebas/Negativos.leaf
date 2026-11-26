@@ -1,0 +1,5 @@
+definir $negativo como entero con valor de -1.
+definir $positivo como entero con valor de 1.
+
+definir $suma como entero con valor de $negativo + $positivo.
+mostrar("La suma de los números es: ", $suma).

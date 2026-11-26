@@ -52,7 +52,7 @@ definir $multi   como entero  con valor de $entero * 2.
 definir $divi    como decimal con valor de $entero / 4.
 definir $pot     como entero  con valor de 2 ^ 8.
 definir $mod     como entero  con valor de 10 % 3.
-definir $raiz    como decimal con valor de 16 -/ 2.
+definir $raiz    como decimal con valor de 2 -/ 16.
 definir $neg     como entero  con valor de -$entero.
 definir $compl   como decimal con valor de ($entero + 2) * (3 - 1) / 4.
 
@@ -189,7 +189,7 @@ funcion saludarSistema() entrega vacio >
 
 // 11b. Multiples parametros, retorna entero
 funcion calcularHipotenusa($a como decimal, $b como decimal) entrega decimal >
-    retornar ($a * $a + $b * $b) -/ 2.
+    retornar 2 -/ ($a * $a + $b * $b).
 <
 
 // 11c. Llamadas a funciones dentro de expresiones e instrucciones
@@ -216,7 +216,9 @@ hacer >
 mostrar("Ciclo finalizado con exito.").
 mostrar("El valor final del contador es: ", $contador).
 
+definir $x como entero con valor de 0.
 hacer >
     $x con valor de $x + 1.
 < mientras( $x menor que 10 ).
+mostrar("El valor final de x es: ", $x).
 

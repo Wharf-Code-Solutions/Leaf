@@ -1,0 +1,36 @@
+// Función que suma los dígitos de un número
+funcion sumaDigitos($numero como entero) entrega entero >
+    // 1. Declarar el acumulador donde sumaremos los dígitos
+    definir $suma como entero con valor de 0.
+    
+    // 2. Usar una variable temporal para no mutar el parámetro original
+    definir $temp como entero con valor de $numero.
+    definir $digito como entero con valor de 0.
+
+    // 3. Ciclo que se repite mientras queden dígitos por procesar
+    mientras ($temp mayor que 0) >
+        
+        // Extraer el último dígito (el residuo de dividir entre 10)
+        // Ejemplo: 4821 % 10 = 1
+        $digito con valor de $temp % 10.
+        
+        // Sumarlo al acumulador
+        $suma con valor de $suma + $digito.
+        
+        // Recortar el último dígito dividiendo entre 10
+        // Ejemplo: 4821 / 10 = 482 (por ser división entera)
+        $temp con valor de $temp / 10.
+    <
+
+    // 4. Entregar el resultado final
+    retornar $suma.
+<
+
+/* --- PRUEBA DEL ALGORITMO --- */
+definir $miNumero como entero con valor de 4821.
+definir $resultadoFinal como entero con valor de sumaDigitos($miNumero).
+
+mostrar("El numero original es: ").
+mostrar($miNumero).
+mostrar("La suma de sus digitos es: ").
+mostrar($resultadoFinal).

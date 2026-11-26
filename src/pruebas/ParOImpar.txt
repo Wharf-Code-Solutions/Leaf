@@ -1,5 +1,5 @@
 // Encontrar si un número es par o impar
-definir $numero como decimal con valor de 14.3.
+definir $numero como entero con valor de 14.
 
 mostrar("Evaluando si el numero ", $numero, " es par o impar...").
 

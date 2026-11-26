@@ -1,0 +1,5 @@
+definir $n como entero con valor de ingresar("n: ").
+para $f de 1 hasta $n >
+    para $c de 1 hasta $n >
+        mostrar($f * 10 + $c + $n * $n).
+    <<

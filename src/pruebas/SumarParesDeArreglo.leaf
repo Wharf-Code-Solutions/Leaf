@@ -1,0 +1,20 @@
+//Suma de elementos pares en un arreglo
+funcion sumarPares($lista como arreglo[entero], $tamaño como entero) entrega entero>
+    definir $suma como entero con valor de 0.
+    para $i de 0 hasta $tamaño-1>
+        si($lista[$i] % 2 igual que 0)>
+            $suma con valor de $suma + $lista[$i].
+        <
+    <
+    retornar $suma.
+<
+
+definir $lista como arreglo[entero] con valor de [].
+
+definir $tamaño como entero con valor de ingresar("Ingrese el tamaño de su arreglo: ").
+
+para $i de 0 hasta $tamaño - 1>
+    agregar ingresar("Ingrese el dato ", $i + 1, ": ") en $lista.
+<
+
+mostrar("La suma de los datos pares en la lista es de: ", sumarPares($lista, longitud($lista))).

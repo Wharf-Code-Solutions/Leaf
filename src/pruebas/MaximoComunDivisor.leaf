@@ -1,0 +1,23 @@
+//Máximo coún divisor
+funcion calcularMCD($a como entero, $b como entero) entrega entero >
+    // Usamos una variable temporal para no perder el valor de $b durante el intercambio
+    definir $temp como entero con valor de 0.
+    
+    // El ciclo se repite hasta que el residuo ($b) llegue a cero
+    mientras ($b mayor que 0) >
+        // 1. Rescatamos el valor actual de $b
+        $temp con valor de $b.
+        
+        // 2. Calculamos el nuevo residuo y se lo pasamos a $b
+        $b con valor de $a % $b.
+        
+        // 3. El número original toma el valor del residuo anterior
+        $a con valor de $temp.
+    <
+    
+    // Cuando $b es 0, $a contiene el Máximo Común Divisor
+    retornar $a.
+<
+definir $x como entero con valor de ingresar("Primer numero: ").
+definir $y como entero con valor de ingresar("Segundo numero: ").
+mostrar("El maximo comun divisor de ", $x, " y ", $y, " es: ", calcularMCD($x, $y)).
