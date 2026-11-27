@@ -33,10 +33,24 @@ typedef struct {
 /*  Inicio, fin y errores                                              */
 /* ------------------------------------------------------------------ */
 
+/* Codificación que tenía la consola antes de empezar (0 = sin consola) */
+static UINT pagina_salida_original = 0;
+static UINT pagina_entrada_original = 0;
+
+/* Deja la consola como estaba: el cambio a UTF-8 no se deshace solo al terminar el programa */
+static void restaurar_consola(void) {
+    fflush(stdout);
+    if (pagina_salida_original != 0) SetConsoleOutputCP(pagina_salida_original);
+    if (pagina_entrada_original != 0) SetConsoleCP(pagina_entrada_original);
+}
+
 void leaf_inicio(void) {
     /* Los textos de Leaf están en UTF-8 (acentos, ñ) */
+    pagina_salida_original = GetConsoleOutputCP();
+    pagina_entrada_original = GetConsoleCP();
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
+    atexit(restaurar_consola);   /* también se ejecuta al terminar por un error de ejecución (exit) */
 }
 
 void leaf_fin(void) {

@@ -60,8 +60,9 @@ final class CompiladorMinGW {
         String gcc = rutaGcc();
         List<String> extra = opcionesArquitectura(gcc);
         if (extra == null) {
-            return new Resultado(false, s, exe, "No se encontró gcc (MinGW). Instálalo y agrega su carpeta bin al PATH, "
-                    + "o indica la ruta con -Dleaf.gcc=C:\\MinGW\\bin\\gcc.exe");
+            return new Resultado(false, s, exe, "Aviso: no se encontró gcc (MinGW), así que no se generó el ejecutable. "
+                    + "Instálalo y agrega su carpeta bin al PATH, o indica la ruta con -Dleaf.gcc=C:\\MinGW\\bin\\gcc.exe "
+                    + "(usa --sin-objeto para compilar solo hasta los cuádruplos).");
         }
 
         File runtime;

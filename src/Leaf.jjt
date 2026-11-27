@@ -30,22 +30,25 @@ public class Leaf {
 
     public static void main(String[] args) {
             File archivo = null;
-            // Opciones (en cualquier orden): java generado.Leaf <archivo> [--guardar] [--tres-dir] [--objeto] [--ejecutar]
-            //   --guardar  -> escribe <archivo>.cuad junto al fuente
-            //   --tres-dir -> agrega la forma de tres direcciones (depuración) a la salida y al .cuad
-            //   --objeto   -> genera el código objeto: <archivo>.s (ensamblador) y <archivo>.exe (con MinGW)
-            //   --ejecutar -> igual que --objeto y además ejecuta el .exe
+            // Opciones (en cualquier orden): java generado.Leaf <archivo> [--guardar] [--tres-dir] [--ejecutar] [--sin-objeto]
+            // Sin opciones se genera siempre el código objeto: <archivo>.s (ensamblador) y <archivo>.exe (con MinGW).
+            //   --guardar    -> escribe <archivo>.cuad junto al fuente
+            //   --tres-dir   -> agrega la forma de tres direcciones (depuración) a la salida y al .cuad
+            //   --ejecutar   -> además ejecuta el .exe (atajo de compilar y luego correr el programa)
+            //   --sin-objeto -> se detiene en los cuádruplos, sin generar .s ni .exe
+            //   --objeto     -> se acepta por compatibilidad (ya es lo predeterminado)
             boolean guardarCuadruplos = false;
             boolean tresDirecciones = false;
-            boolean codigoObjeto = false;
+            boolean codigoObjeto = true;
             boolean ejecutar = false;
             for (int i = 1; i < args.length; i++) {
                 String opcion = args[i].trim();
                 if ("--guardar".equals(opcion)) guardarCuadruplos = true;
                 else if ("--tres-dir".equals(opcion)) tresDirecciones = true;
-                else if ("--objeto".equals(opcion)) codigoObjeto = true;
-                else if ("--ejecutar".equals(opcion)) { codigoObjeto = true; ejecutar = true; }
+                else if ("--sin-objeto".equals(opcion)) codigoObjeto = false;
+                else if ("--ejecutar".equals(opcion)) ejecutar = true;
             }
+            if (!codigoObjeto) ejecutar = false;
 
             if (args.length > 0) {
                 String ruta = args[0].trim();
