@@ -1,9 +1,5 @@
 package generado;
 
-import java.math.BigDecimal;
-import java.math.MathContext;
-import java.math.RoundingMode;
-
 import generado.Cuadrupla.Op;
 
 /**
@@ -12,8 +8,14 @@ import generado.Cuadrupla.Op;
  *   - entero (op) entero da entero (aritmética de 32 bits, como el tamaño de 4 bytes de la tabla de símbolos);
  *   - si interviene un decimal, o la operación es "/", el resultado es decimal;
  *   - las comparaciones dan verdadero / falso; a_entero trunca hacia cero.
- * Devuelve null cuando no es seguro calcularla (división o módulo entre cero, potencia de enteros con
- * exponente negativo, raíz de un negativo, raíz enésima entre enteros...): la instrucción se deja igual.
+ *
+ * Los decimales se calculan con double (IEEE 754 de 64 bits), EXACTAMENTE como los calcula el programa al
+ * ejecutarse (instrucciones SSE2 del código objeto). Así optimizar nunca cambia el resultado: 0.1 + 0.2 da
+ * 0.30000000000000004, igual que en Java, C o Python (que también pliegan constantes con double).
+ *
+ * Devuelve null cuando no es seguro calcularla y la instrucción se deja igual: división o módulo entre cero,
+ * potencia de enteros con exponente negativo, raíz de un negativo, raíz enésima entre enteros, y potencia o
+ * raíz enésima con decimales (pow de Java y el de la biblioteca de C pueden diferir en el último bit).
  */
 final class EvaluadorConstantes {
 
@@ -30,8 +32,8 @@ final class EvaluadorConstantes {
                 case NEG:       return negacion(a);
                 case RAIZ:      return raizCuadrada(a);
                 case NO:        return "logico".equals(tipo(a)) ? logico(!a.equals("verdadero")) : null;
-                case A_DECIMAL: return esNumero(a) ? decimal(new BigDecimal(a)) : null;
-                case A_ENTERO:  return esNumero(a) ? String.valueOf(new BigDecimal(a).setScale(0, RoundingMode.DOWN).intValue()) : null;
+                case A_DECIMAL: return esNumero(a) ? decimal(numero(a)) : null;
+                case A_ENTERO:  return esNumero(a) ? truncar(numero(a)) : null;
                 default:        return null;
             }
         } catch (ArithmeticException | NumberFormatException e) {
@@ -69,27 +71,23 @@ final class EvaluadorConstantes {
             }
         }
 
-        BigDecimal x = new BigDecimal(a), y = new BigDecimal(b);
+        double x = numero(a), y = numero(b);
         switch (op) {
-            case SUMA:  return decimal(x.add(y));
-            case RESTA: return decimal(x.subtract(y));
-            case MULT:  return decimal(x.multiply(y));
-            case DIV:   return y.signum() == 0 ? null : decimal(x.divide(y, MathContext.DECIMAL64));
-            case MOD:   return y.signum() == 0 ? null : decimal(x.remainder(y));
-            case POT:   return doble(Math.pow(x.doubleValue(), y.doubleValue()));
-            case RAIZ_N: {
-                // a -/ b = raíz a-ésima de b
-                double indice = x.doubleValue(), radicando = y.doubleValue();
-                if (indice == 0 || radicando < 0) return null;
-                return doble(Math.pow(radicando, 1.0 / indice));
-            }
-            default:    return null;
+            case SUMA:  return decimal(x + y);
+            case RESTA: return decimal(x - y);
+            case MULT:  return decimal(x * y);
+            case DIV:   return y == 0 ? null : decimal(x / y);
+            case MOD:   return y == 0 ? null : decimal(x % y);   // % de double = fmod de C (exacto en ambos)
+            default:    return null;   // POT y RAIZ_N con decimales: se calculan al ejecutar
         }
     }
 
     private static String comparacion(Op op, String a, String b) {
         if (esNumero(a) && esNumero(b)) {
-            int c = new BigDecimal(a).compareTo(new BigDecimal(b));
+            // Entero contra entero se compara como entero; si hay un decimal, como double (igual que el .exe)
+            boolean enteros = "entero".equals(tipo(a)) && "entero".equals(tipo(b));
+            double x = numero(a), y = numero(b);
+            int c = enteros ? Integer.compare(Integer.parseInt(a), Integer.parseInt(b)) : (x < y ? -1 : (x > y ? 1 : 0));
             switch (op) {
                 case IGUAL:       return logico(c == 0);
                 case DIFERENTE:   return logico(c != 0);
@@ -109,14 +107,20 @@ final class EvaluadorConstantes {
 
     private static String negacion(String a) {
         if ("entero".equals(tipo(a))) return String.valueOf(-Integer.parseInt(a));
-        if ("decimal".equals(tipo(a))) return decimal(new BigDecimal(a).negate());
+        if ("decimal".equals(tipo(a))) return decimal(-numero(a));
         return null;
     }
 
     private static String raizCuadrada(String a) {
         if (!esNumero(a)) return null;
-        double v = new BigDecimal(a).doubleValue();
-        return v < 0 ? null : doble(Math.sqrt(v));
+        double v = numero(a);
+        return v < 0 ? null : decimal(Math.sqrt(v));   // sqrt es exacta (IEEE) en Java y en el procesador
+    }
+
+    /** a_entero: trunca hacia cero; si no cabe en 32 bits se deja para la ejecución. */
+    private static String truncar(double v) {
+        if (Double.isNaN(v) || v <= -2147483649.0 || v >= 2147483648.0) return null;
+        return String.valueOf((int) v);
     }
 
     private static int potenciaEntera(int base, int exponente) {
@@ -142,18 +146,20 @@ final class EvaluadorConstantes {
         return "entero".equals(t) || "decimal".equals(t);
     }
 
+    private static double numero(String literal) {
+        return Double.parseDouble(literal);
+    }
+
     private static String logico(boolean v) {
         return v ? "verdadero" : "falso";
     }
 
-    private static String doble(double v) {
+    /**
+     * Literal decimal con el formato de Java (Double.toString): el menor número de dígitos que vuelve a dar
+     * exactamente el mismo double (4.0, 0.30000000000000004, 1.0E7). Infinito no se pliega.
+     */
+    static String decimal(double v) {
         if (Double.isNaN(v) || Double.isInfinite(v)) return null;
-        return decimal(BigDecimal.valueOf(v));
-    }
-
-    /** Literal decimal sin ceros sobrantes, pero siempre con punto (para que siga siendo decimal): 4 -> 4.0 */
-    static String decimal(BigDecimal v) {
-        String s = v.stripTrailingZeros().toPlainString();
-        return s.indexOf('.') < 0 ? s + ".0" : s;
+        return Double.toString(v);
     }
 }
